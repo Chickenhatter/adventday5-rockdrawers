@@ -1,30 +1,22 @@
-
-
-// 1. grab the glass from the page
+// 1. grab the glass, the objects and the stage from the page
 const glass = document.querySelector(".magnifying-glass");
+const candies = document.querySelectorAll(".object");
+const stage = document.querySelector(".stage");
 
 // 2. remember where the glass is (x and y)
 let x = 0;
 let y = 0;
-let time = 0
-const website = document.querySelector("#website")
-const drawing = document.querySelector("#drawing")
-const map = document.querySelector("#map")
-const list = document.querySelector("#list")
-const song = document.querySelector("#song")
-
 
 // 3. when a key is pressed...
 document.onkeydown = function (event) {
     // a. ignore keys that aren't arrows
     if (!event.key.includes("Arrow")) return;
-    time += 1
-    if (time > 20) time = 20
+
     // b. update: change x and y
-    if (event.key === "ArrowUp") y -= 5;
-    if (event.key === "ArrowDown") y += 5;
-    if (event.key === "ArrowLeft") x -= 5;
-    if (event.key === "ArrowRight") x += 5;
+    if (event.key === "ArrowUp") y -= 10;
+    if (event.key === "ArrowDown") y += 10;
+    if (event.key === "ArrowLeft") x -= 10;
+    if (event.key === "ArrowRight") x += 10;
 
     // c. limit: don't let them leave the desk
     if (x < 0) x = 0;
@@ -35,42 +27,16 @@ document.onkeydown = function (event) {
     // d. move: put the glass at the new position
     glass.style.left = x - 10 + "px";
     glass.style.top = y - 10 + "px";
-    console.log(x, y);
 
-    // e. check: is the glass on the website object?
-    if (x === website.offsetLeft && y === website.offsetTop){
-        website.classList.add('big')
-    }
-    else {
-        website.classList.remove('big')
-    }
-    if (x === drawing.offsetLeft && y === drawing.offsetTop){
-        drawing.classList.add('big')
-    }
-    else {
-        drawing.classList.remove('big')
-    }
-    if (x === map.offsetLeft && y === map.offsetTop){
-        map.classList.add('big')
-    }
-    else {
-        map.classList.remove('big')
-    }
-    if (x === list.offsetLeft && y === list.offsetTop){
-        list.classList.add('big')
-    }
-    else {
-        list.classList.remove('big')
-    }
-    if (x === song.offsetLeft && y === song.offsetTop){
-        song.classList.add('big')
-    }
-    else {
-        song.classList.remove('big')
+    // e. check: is the glass on an object? zoom it and open its drawer
+    stage.className = "stage";
+
+    for (const candy of candies) {
+        if (x === candy.offsetLeft && y === candy.offsetTop) {
+            candy.classList.add("big");
+            stage.classList.add("open-" + candy.id);
+        } else {
+            candy.classList.remove("big");
+        }
     }
 };
-
-document.onkeyup = function (event) {
-    if (!event.key.includes("Arrow")) return;
-    time = 5
-}
