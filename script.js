@@ -2,7 +2,7 @@
 const glass = document.querySelector(".magnifying-glass");
 const candies = document.querySelectorAll(".object");
 const stage = document.querySelector(".stage");
-
+const sound = new Audio("drawersound.mp3")
 // 2. remember where the glass is (x and y)
 let x = 0;
 let y = 0;
@@ -30,13 +30,19 @@ document.onkeydown = function (event) {
 
     // e. check: is the glass on an object? zoom it and open its drawer
     stage.className = "stage";
-
+    let stateChanged = false;
     for (const candy of candies) {
-        if (x === candy.offsetLeft && y === candy.offsetTop) {
+        if (x === candy.offsetLeft && y === candy.offsetTop && !candy.classList.contains('big')) {
             candy.classList.add("big");
             stage.classList.add("open-" + candy.id);
-        } else {
+            stateChanged = true
+        } else if (candy.classList.contains('big')) {
             candy.classList.remove("big");
+            stateChanged = true
         }
+    }
+    if (stateChanged){
+        sound.currentTime = 0;
+        sound.play();
     }
 };
