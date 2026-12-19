@@ -42,6 +42,8 @@ body {
     box-sizing: border-box;
     box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
     z-index: 10;
+    top: -10px;
+    left: -10px;
 }
 .magnifying-glass::after {
     content: "";
@@ -63,6 +65,8 @@ body {
     background-size: 25px;
     background-repeat: no-repeat;
     background-position: center;
+    transition: background-size 0.3s;
+
 }
 #website {
     top: 40px;
@@ -83,4 +87,7 @@ body {
 #song {
     top: 280px;
     left: 560px;
+}
+.object.big {
+    background-size: 80px;
 }
